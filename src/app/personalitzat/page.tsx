@@ -31,11 +31,6 @@ export default function PersonalitzatPage() {
     }
   };
 
-  // Evitar error d'hidratació: no renderitzar fins que estigui carregat al client
-  if (!loaded) {
-    return null;
-  }
-
   return (
     <div className="container">
       <header className="page-header">
@@ -46,7 +41,13 @@ export default function PersonalitzatPage() {
       </header>
 
       <main className="formulari-content">
-        {formulari.temes.map((tema) => (
+        {!loaded ? (
+          <div className="loading-state">
+            <p>Carregant formulari...</p>
+          </div>
+        ) : (
+          <>
+            {formulari.temes.map((tema) => (
           <TemaComponent
             key={tema.id}
             tema={tema}
@@ -108,6 +109,8 @@ export default function PersonalitzatPage() {
           >
             <Plus size={16} /> Afegeix un tema
           </button>
+        )}
+          </>
         )}
       </main>
     </div>
